@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<!-- ===== SEO: title + description (shown in Google results) ===== -->
+<title>KeyForge: Free Touch Typing Tutor to Type Faster</title>
+<meta name="description" content="Learn touch typing online with KeyForge. It adapts to your mistakes, eases off when you struggle, and builds speed lesson by lesson. Start practicing in seconds.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<!-- TODO: replace YOUR-DOMAIN.com with your real domain everywhere (search "YOUR-DOMAIN") -->
+<link rel="canonical" href="https://YOUR-DOMAIN.com/">
+<meta name="theme-color" content="#2f6fed">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+<!-- ===== Link preview (WhatsApp, Facebook, LinkedIn, Discord, Telegram...) ===== -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KeyForge">
+<meta property="og:title" content="KeyForge: Free Touch Typing Tutor to Type Faster">
+<meta property="og:description" content="A typing tutor that adapts to you. Easy words when you struggle, tougher ones when you improve. Learn touch typing step by step.">
+<meta property="og:url" content="https://YOUR-DOMAIN.com/">
+<meta property="og:image" content="https://YOUR-DOMAIN.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="KeyForge, a free adaptive touch typing tutor">
+
+<!-- ===== Link preview on X / Twitter ===== -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="KeyForge: Free Touch Typing Tutor to Type Faster">
+<meta name="twitter:description" content="A typing tutor that adapts to you. Easy words when you struggle, tougher ones when you improve.">
+<meta name="twitter:image" content="https://YOUR-DOMAIN.com/og-image.png">
+
+<!-- ===== Structured data: tells Google what this site is ===== -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "KeyForge",
+  "url": "https://YOUR-DOMAIN.com/",
+  "description": "Free adaptive touch typing tutor. Learn the home row, capitals, numbers, symbols and the numeric keypad step by step.",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any (web browser)",
+  "inLanguage": "en",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<noscript>KeyForge is a free touch typing tutor. Please turn on JavaScript to practice.</noscript>
+<div id="app">
+
+  <aside id="left">
+    <h1 class="logo">KeyForge<span class="sr"> - free online touch typing tutor</span></h1>
+    <div class="gcard">
+      <h4>Speed progress</h4>
+      <div id="graph"></div>
+    </div>
+  </aside>
+
+  <div id="content">
+    <main>
+      <section id="practice">
+        <div class="metrics">
+          <div class="mrow top">
+            <div id="rowStats">
+              <span>Speed <b id="sWpm">0</b> wpm <em id="dWpm"></em></span>
+              <span>Accuracy <b id="sAcc">100</b>%</span>
+              <span>Lessons <b id="sLes">0</b></span>
+              <span>Today <b id="sToday">0:00</b> / 10:00</span>
+              <span>Streak <b id="sStreak">0</b> days</span>
+            </div>
+            <div id="rowTimer">
+              <button id="timeCard" class="tbtn" title="Click to start or stop the timer">
+                <i data-ic="clock"></i><b id="sTime">0:00</b><small id="tLabel"></small>
+              </button>
+              <div id="focus"></div>
+            </div>
+          </div>
+          <div class="mrow" id="rowLevel"><span id="info"></span><div id="lvNav"></div></div>
+          <div class="mrow" id="rowLast"><span id="last" class="mute">Finish a paragraph to see your result.</span></div>
+          <details id="more">
+            <summary>All keys and unlock progress</summary>
+            <div class="mrow"><span class="ml">All keys</span><div id="keys"></div></div>
+            <div class="mrow"><span class="ml">Unlock</span><span id="unlock"></span></div>
+          </details>
+        </div>
+
+        <div id="note" hidden><span id="noteTxt"></span><button id="noteX" class="mini">OK</button></div>
+
+        <div id="box"><div id="text"></div></div>
+        <p id="hint">Esc = new text &middot; Enter = start timer &middot; the timer pauses after 3 seconds without typing</p>
+        <p id="seo-links"><a href="learn-touch-typing.html">How to learn touch typing</a></p>
+
+        <div id="kb"></div>
+      </section>
+
+      <section id="profile" hidden>
+        <h2>Levels</h2>
+        <p class="note">Previous levels can be practiced again. Upcoming levels are locked.</p>
+        <div id="levels"></div>
+
+        <h2>Your letters</h2>
+        <p class="note">The bar fills as a letter gets faster. Pass lessons to earn stars and unlock the next letter.</p>
+        <div id="letters"></div>
+        <div id="weak"></div>
+        <button id="reset" class="ghost">Reset progress</button>
+      </section>
+
+      <section id="settings" hidden>
+        <h2>Settings</h2>
+        <div class="row"><span>Theme</span><div id="themes"></div></div>
+        <div class="row"><span>Text size</span><button id="fsDown">A-</button><b id="fsVal">22</b><button id="fsUp">A+</button></div>
+        <div class="row"><span>Lesson length</span><div id="lens"></div></div>
+        <div class="row"><span>Difficulty</span><div id="diffs"></div></div>
+        <p class="note" id="diffInfo"></p>
+        <div class="row"><span>Practice screen</span><div id="shows"></div></div>
+        <p class="note">Hide parts of the practice screen to see only the text and the keyboard. The side bars stay as they are.</p>
+        <div class="row"><span>On-screen keyboard</span><button id="kbToggle" class="ghost">On</button></div>
+      </section>
+    </main>
+  </div>
+
+  <aside id="rail">
+    <button id="railToggle" title="Menu"><i data-ic="menu"></i><span class="rname">Forge Panel</span></button>
+    <nav>
+      <button data-tab="practice" class="on" title="Practice"><i data-ic="keyboard"></i><span>Practice</span></button>
+      <button data-tab="profile" title="Profile"><i data-ic="chart"></i><span>Profile</span></button>
+      <button data-tab="settings" title="Settings"><i data-ic="sliders"></i><span>Settings</span></button>
+    </nav>
+  </aside>
+
+</div>
+
+<!-- Time-is-up summary: typing is locked until a button is clicked -->
+<div id="sum" hidden role="dialog" aria-modal="true" aria-labelledby="sumTitle">
+  <div class="sumBox">
+    <h2 id="sumTitle">Time is up!</h2>
+    <div id="sumBody"></div>
+    <div id="sumGraph"></div>
+    <div id="sumUnlock"></div>
+    <div class="sumBtns">
+      <button id="sumGo">Continue</button>
+      <button id="sumNew">New text (no timer)</button>
+    </div>
+  </div>
+</div>
+
+<!-- New lesson unlocked -->
+<div id="cel" hidden role="dialog" aria-modal="true" aria-labelledby="celTitle">
+  <div class="sumBox">
+    <h2 id="celTitle">Congratulations!</h2>
+    <p id="celMsg"></p>
+    <div id="celKeys"></div>
+    <p class="note">Your new keys come with words from the older keys too, so nothing gets forgotten.</p>
+    <div class="sumBtns">
+      <button id="celGo">Start practice with new keys</button>
+      <button id="celTimer">3 min timed practice</button>
+      <button id="celBack">Review previous lesson</button>
+    </div>
+  </div>
+</div>
+
+<!-- First launch: choose a level -->
+<div id="pick" hidden role="dialog" aria-modal="true" aria-labelledby="pickTitle">
+  <div class="sumBox">
+    <h2 id="pickTitle">Choose your level</h2>
+    <p class="note">You can change this any time in Settings.</p>
+    <button class="pickBtn" data-diff="beginner"><b>Beginner</b><small>85% accuracy, 3 stars, 2 passes in a row, fewer practice hits per new key</small></button>
+    <button class="pickBtn" data-diff="medium"><b>Medium</b><small>90% accuracy, 4 stars, 2 passes in a row</small></button>
+    <button class="pickBtn" data-diff="pro"><b>Professional</b><small>95% accuracy, 5 stars, 3 passes in a row, 30 clean hits per new key</small></button>
+  </div>
+</div>
+
+<script src="words.js"></script>
+<script src="settings.js"></script>
+<script src="levels.js"></script>
+<script src="track.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
